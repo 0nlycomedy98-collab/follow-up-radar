@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow-Up Radar — Stop Losing Clients You Already Won</title>
+<style>
+  :root{
+    --charcoal:#2b2a28;
+    --charcoal-soft:#3d3b38;
+    --cream:#f2ede3;
+    --cream-dim:#e8e0d0;
+    --dusty-blue:#6b8299;
+    --terracotta:#c1694f;
+    --terracotta-dark:#a8563f;
+    --line:rgba(43,42,40,0.12);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Iowan Old Style','Georgia','Times New Roman',serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{
+    font-family:'Courier New',Courier,monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  img,svg{display:block;max-width:100%;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    padding:28px 0 0;
+  }
+  .topbar .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brandmark{
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--charcoal-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .brandmark .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--terracotta);
+    box-shadow:0 0 0 3px rgba(193,105,79,0.18);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 0 40px;
+  }
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--terracotta-dark);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    display:inline-block;
+    width:22px;height:1px;
+    background:var(--terracotta-dark);
+  }
+
+  h1{
+    font-size:clamp(34px,6vw,56px);
+    line-height:1.06;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--charcoal);
+    max-width:14ch;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--terracotta-dark);
+  }
+
+  .sub{
+    margin-top:26px;
+    font-size:18px;
+    line-height:1.6;
+    color:var(--charcoal-soft);
+    max-width:52ch;
+  }
+  .sub strong{
+    color:var(--charcoal);
+    font-weight:700;
+  }
+
+  .hero-cta{
+    margin-top:36px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-block;
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Courier New',monospace;
+    font-size:14px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:17px 30px;
+    border-radius:3px;
+    border:1px solid var(--charcoal);
+    transition:background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .btn:hover{
+    background:var(--terracotta-dark);
+    border-color:var(--terracotta-dark);
+    transform:translateY(-1px);
+  }
+  .btn.big{
+    padding:19px 36px;
+    font-size:15px;
+  }
+
+  .microcopy{
+    font-size:13px;
+    color:var(--charcoal-soft);
+    opacity:0.75;
+  }
+
+  /* ---------- DIVIDER ---------- */
+  .divider{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:8px 0;
+  }
+
+  /* ---------- PAIN STRIP ---------- */
+  .pain{
+    background:var(--charcoal);
+    color:var(--cream);
+    padding:46px 0;
+  }
+  .pain .wrap{
+    display:flex;
+    gap:28px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .pain-mark{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    white-space:nowrap;
+    padding-top:4px;
+  }
+  .pain p{
+    font-size:19px;
+    line-height:1.55;
+    max-width:56ch;
+    color:var(--cream-dim);
+  }
+  .pain p + p{margin-top:14px;}
+  .pain strong{color:var(--cream);}
+
+  /* ---------- WHAT IT DOES ---------- */
+  .product{
+    padding:64px 0 40px;
+  }
+  .section-head{
+    margin-bottom:38px;
+  }
+  .section-tag{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--dusty-blue);
+    margin-bottom:12px;
+  }
+  h2{
+    font-size:clamp(26px,4vw,34px);
+    line-height:1.15;
+    font-weight:700;
+    max-width:20ch;
+  }
+
+  .feature-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:8px;
+  }
+  .feature{
+    background:var(--cream);
+    padding:26px 24px;
+  }
+  .feature.wide{
+    grid-column:1 / -1;
+  }
+  .feature-num{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    color:var(--terracotta-dark);
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .feature h3{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:8px;
+    color:var(--charcoal);
+  }
+  .feature p{
+    font-size:15px;
+    color:var(--charcoal-soft);
+    line-height:1.55;
+  }
+
+  .bonus{
+    margin-top:1px;
+    background:var(--dusty-blue);
+    color:var(--cream);
+    padding:26px 24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    border:1px solid var(--dusty-blue);
+  }
+  .bonus-text strong{
+    display:block;
+    font-size:17px;
+    margin-bottom:4px;
+  }
+  .bonus-text span{
+    font-size:14px;
+    opacity:0.9;
+  }
+  .bonus-tag{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--cream);
+    color:var(--dusty-blue);
+    padding:7px 14px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+
+  /* ---------- STAKES ---------- */
+  .stakes{
+    padding:56px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stakes-grid{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .stakes-col{flex:1;min-width:240px;}
+  .stakes-col .section-tag{color:var(--terracotta-dark);}
+  .stakes-col ul{list-style:none;}
+  .stakes-col li{
+    font-size:15px;
+    color:var(--charcoal-soft);
+    padding-left:20px;
+    position:relative;
+    margin-bottom:12px;
+    line-height:1.5;
+  }
+  .stakes-col li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--terracotta-dark);
+  }
+  .stakes-col.good li::before{
+    color:var(--dusty-blue);
+  }
+
+  /* ---------- CREATOR ---------- */
+  .creator{
+    padding:64px 0;
+  }
+  .creator-card{
+    display:flex;
+    gap:26px;
+    align-items:center;
+    background:var(--charcoal);
+    color:var(--cream);
+    padding:36px;
+    border-radius:4px;
+    flex-wrap:wrap;
+  }
+  .avatar{
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--terracotta),var(--dusty-blue));
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Courier New',monospace;
+    font-size:26px;
+    font-weight:700;
+    color:var(--cream);
+    letter-spacing:0.02em;
+  }
+  .creator-info{flex:1;min-width:220px;}
+  .creator-info .section-tag{
+    color:var(--terracotta);
+    margin-bottom:8px;
+  }
+  .creator-info h3{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .creator-info p{
+    font-size:15px;
+    color:var(--cream-dim);
+    line-height:1.6;
+    max-width:48ch;
+    margin-bottom:16px;
+  }
+  .creator-links{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .creator-links a{
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    letter-spacing:0.05em;
+    padding:9px 16px;
+    border:1px solid rgba(242,237,227,0.3);
+    border-radius:3px;
+    transition:background 0.18s ease, border-color 0.18s ease;
+  }
+  .creator-links a:hover{
+    background:rgba(242,237,227,0.1);
+    border-color:var(--terracotta);
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    padding:70px 0 90px;
+    text-align:center;
+  }
+  .final-cta h2{
+    max-width:none;
+    margin:0 auto;
+    font-size:clamp(28px,5vw,40px);
+  }
+  .final-cta .sub{
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+  }
+  .final-cta .hero-cta{
+    justify-content:center;
+    margin-top:34px;
+  }
+  .price-note{
+    margin-top:18px;
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    color:var(--terracotta-dark);
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer p{
+    font-size:12px;
+    color:var(--charcoal-soft);
+    opacity:0.7;
+    font-family:'Courier New',monospace;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    .feature-list{grid-template-columns:1fr;}
+    .pain .wrap{gap:14px;}
+    .creator-card{padding:26px;flex-direction:column;text-align:center;}
+    .creator-info{text-align:center;}
+    .creator-links{justify-content:center;}
+    .creator-info p{margin-left:auto;margin-right:auto;}
+    .stakes-grid{gap:30px;}
+    footer .wrap{flex-direction:column;text-align:center;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brandmark"><span class="dot"></span> Follow-Up Radar</div>
+      <div class="mono" style="font-size:12px;color:var(--charcoal-soft);">Notion Template</div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">You already know why you're here</div>
+      <h1>You didn't lose the client. You just <em>forgot to follow up.</em></h1>
+      <p class="sub">
+        <strong>Follow-Up Radar</strong> is the Notion system that flags exactly who's going cold, right before they disappear for good — with three filtered views (Today's Action, Quick Add Inbox, Future Pipeline) and follow-up scripts already written for you.
+      </p>
+      <div class="hero-cta">
+        <a href="https://whop.com/checkout/plan_0HxFFrFQO5Wzc" class="btn big">Get Follow-Up Radar</a>
+        <span class="microcopy">One-time payment. Instant Notion access.</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="pain">
+    <div class="wrap">
+      <div class="pain-mark">// The pattern</div>
+      <div>
+        <p>It's never the work. Your delivery was fine. The client was happy the last time you spoke — that's the part that stings.</p>
+        <p>They just <strong>slipped through a gap you didn't know you had</strong>: no reminder, no system, just a mental note that got buried under the next deadline. Three weeks later, they've gone quiet. A month later, they've hired someone else.</p>
+        <p><strong>That's not a client-relationship problem. That's a tracking problem.</strong> And tracking problems have a fix.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-tag">// What's inside</div>
+        <h2>One dashboard. Three views. Zero clients slipping through.</h2>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature">
+          <span class="feature-num">01</span>
+          <h3>Today's Action</h3>
+          <p>Every lead that needs a touchpoint right now, auto-flagged by urgency — so you open Notion knowing exactly who to message first.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-num">02</span>
+          <h3>Quick Add Inbox</h3>
+          <p>A new lead lands in your DMs — drop them in here in five seconds and Radar takes it from there. No setup, no overthinking.</p>
+        </div>
+        <div class="feature wide">
+          <span class="feature-num">03</span>
+          <h3>Future Pipeline</h3>
+          <p>Everyone who said "maybe later" or "check back next month" — parked, dated, and surfaced automatically when it's time to reach out again. Nobody gets forgotten just because the timing wasn't right.</p>
+        </div>
+      </div>
+
+      <div class="bonus">
+        <div class="bonus-text">
+          <strong>+ Follow-up scripts, included</strong>
+          <span>Copy-paste messages for every stage — cold lead, gone quiet, ready to close.</span>
+        </div>
+        <div class="bonus-tag">Bonus</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stakes">
+    <div class="wrap">
+      <div class="stakes-grid">
+        <div class="stakes-col">
+          <div class="section-tag">Without it</div>
+          <ul>
+            <li>Leads live in your DMs, your notes app, and your memory — all three unreliable</li>
+            <li>You remember to follow up only when it's already too late</li>
+            <li>Warm leads go cold while you're heads-down on client work</li>
+            <li>You lose income you already earned the right to close</li>
+          </ul>
+        </div>
+        <div class="stakes-col good">
+          <div class="section-tag">With Radar</div>
+          <ul>
+            <li>Every lead lives in one place, sorted by urgency automatically</li>
+            <li>You open one tab and know exactly who to message</li>
+            <li>Nothing ages out silently — Radar surfaces it before it's dead</li>
+            <li>Closing becomes a system, not a scramble</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="creator">
+    <div class="wrap">
+      <div class="creator-card">
+        <div class="avatar">ON</div>
+        <div class="creator-info">
+          <div class="section-tag">// Built by</div>
+          <h3>Omar Nadeem</h3>
+          <p>Omar built Follow-Up Radar after losing his own clients to the same silent gap — not bad work, just no system to catch the follow-up before it was too late. He shares how he runs his freelance business in the open.</p>
+          <div class="creator-links">
+            <a href="https://www.instagram.com/im.omar.nadeem/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://www.threads.com/@im.omar.nadeem" target="_blank" rel="noopener">Threads ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Stop losing clients you already won.</h2>
+      <p class="sub">You know the feeling. Don't let it happen again this month.</p>
+      <div class="hero-cta">
+        <a href="https://whop.com/checkout/plan_0HxFFrFQO5Wzc" class="btn big">Get Follow-Up Radar Now</a>
+      </div>
+      <div class="price-note">Instant access · Works inside Notion (free plan is enough)</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>FOLLOW-UP RADAR © 2026</p>
+      <p>BY OMAR NADEEM</p>
+    </div>
+  </footer>
+
+</body>
+</html>
